@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish oral practice · IGCSE 0530</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23C4302B' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #EEF1F5; --sheet: #FFFFFF; --ink: #172033; --muted: #5B6478; --rule: #CBD2DE; --rule-soft: #E1E6EE;
+    --pen: #C4302B; --tick: #23794A; --blue: #2B4C9B; --blue-soft: #DCE4F5; --amber: #9A5B00;
+    --ui: "Avenir Next", "Avenir", "Segoe UI", system-ui, sans-serif;
+    --es: "Charter", "Iowan Old Style", "Georgia", serif;
+    --hand: "Bradley Hand", "Noteworthy", "Segoe Print", "Comic Sans MS", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--ui); min-height: 100vh; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); }
+  .es { font-family: var(--es); }
+
+  header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; max-width: 1040px; margin: 0 auto; padding: 22px 24px 8px; }
+  header.top h1 { font-size: 19px; font-weight: 600; margin: 0; letter-spacing: -.1px; }
+  header.top h1 b { color: var(--pen); font-weight: 600; }
+  header.top .exitlink { background: none; border: 0; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 24px 120px; }
+
+  .btn { border: 1.5px solid var(--ink); background: var(--sheet); border-radius: 999px; padding: 10px 20px; cursor: pointer; font-weight: 600; }
+  .btn:hover { background: var(--rule-soft); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: #2a3654; }
+  .btn.quiet { border-color: var(--rule); font-weight: 500; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  /* ---------- setup ---------- */
+  .setup { display: grid; grid-template-columns: 1fr 300px; gap: 36px; align-items: start; }
+  .step h2 { font-size: 15px; font-weight: 600; margin: 26px 0 10px; }
+  .step h2 span { color: var(--muted); font-weight: 500; }
+  .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+  .topic { text-align: left; background: var(--sheet); border: 1.5px solid var(--rule-soft); border-radius: 10px; padding: 10px 13px; cursor: pointer; font-family: var(--es); font-size: 17px; }
+  .topic:hover { border-color: var(--rule); }
+  .topic[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode.wide { grid-column: 1 / -1; }
+  .mode { text-align: left; background: var(--sheet); border: 1.5px solid var(--rule-soft); border-radius: 12px; padding: 16px 18px; cursor: pointer; }
+  .mode[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .mode strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  .mode p { margin: 0; color: var(--muted); font-size: 14px; }
+  .startbar { position: sticky; bottom: 0; margin-top: 26px; padding: 14px 0; background: linear-gradient(transparent, var(--paper) 30%); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .startbar .sum { color: var(--muted); font-size: 14px; }
+  .checks { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; margin-top: 4px; }
+  .checks button { background: none; border: 0; padding: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .warn { background: #FFF4E0; border: 1px solid #F0D29A; color: #5C3D00; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-top: 14px; }
+  aside.history h2 { font-size: 15px; font-weight: 600; margin: 26px 0 10px; }
+  aside.history ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  aside.history li { border-bottom: 1px solid var(--rule); }
+  aside.history button { display: grid; grid-template-columns: 1fr auto; width: 100%; text-align: left; background: none; border: 0; padding: 9px 2px; cursor: pointer; gap: 2px 10px; }
+  aside.history button:hover { background: var(--rule-soft); }
+  aside.history .t { font-family: var(--es); }
+  aside.history .d { color: var(--muted); font-size: 13px; grid-column: 1; }
+  aside.history .s { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--hand); color: var(--pen); font-size: 20px; }
+  aside.history .empty { color: var(--muted); font-size: 14px; }
+  #patterns ul { margin: 0; padding-left: 18px; font-size: 14px; } #patterns li { margin-bottom: 6px; }
+  #patterns li span { color: var(--muted); }
+
+  /* ---------- role-play card ---------- */
+  .card { max-width: 560px; margin: 40px auto 0; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px; padding: 26px 28px; box-shadow: 6px 6px 0 var(--rule); }
+  .card .cap { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .card .ctx { font-family: var(--es); font-size: 20px; line-height: 1.55; margin: 0 0 16px; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0 0 20px; font-size: 15px; }
+  .card dt { color: var(--muted); } .card dd { margin: 0; font-family: var(--es); }
+
+  /* ---------- exam stage ---------- */
+  .stage { min-height: calc(100vh - 140px); display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+  .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .stage-top .q { color: var(--ink); font-weight: 600; font-size: 15px; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 28px; height: 6px; border-radius: 3px; background: var(--rule); display: block; }
+  .dots i.done { background: var(--ink); } .dots i.now { background: var(--blue); }
+  .centre { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+  .ring { --lvl: 0; width: 220px; height: 220px; border-radius: 50%; position: relative; display: grid; place-items: center; }
+  .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--rule); transform: scale(calc(1 + var(--lvl) * .35)); transition: transform .08s linear, border-color .2s; }
+  .ring::after { content: ""; position: absolute; inset: 22px; border-radius: 50%; background: var(--sheet); border: 1.5px solid var(--rule); }
+  .ring .face { position: relative; z-index: 1; font-family: var(--es); font-size: 22px; max-width: 150px; line-height: 1.25; }
+  .ring.speak::before { border-color: var(--blue); animation: breathe 1.6s ease-in-out infinite; }
+  .ring.listen::before { border-color: var(--tick); border-width: 3px; }
+  .ring.pause::before { border-color: var(--amber); border-width: 3px; }
+  .ring.think::before { border-color: var(--rule); border-style: dashed; animation: spin 6s linear infinite; }
+  @keyframes breathe { 50% { transform: scale(1.08); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .status { font-size: 18px; min-height: 28px; margin-top: 44px; }
+  .sub { color: var(--muted); font-size: 14px; min-height: 21px; }
+  .peek { font-family: var(--es); font-size: 21px; max-width: 640px; min-height: 32px; }
+  .stage-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; }
+  .kbd { border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .errorpanel { max-width: 560px; margin: 40px auto; background: var(--sheet); border: 1.5px solid var(--pen); border-radius: 12px; padding: 22px 24px; }
+  .errorpanel h2 { margin: 0 0 8px; font-size: 18px; color: var(--pen); }
+  .errorpanel p { margin: 0 0 14px; }
+
+  /* ---------- results ---------- */
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 26px 30px; margin-top: 16px; }
+  .head { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; }
+  .score { position: relative; width: 150px; height: 112px; display: grid; place-items: center; font-family: var(--hand); color: var(--pen); }
+  .score svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .score .v { font-size: 44px; line-height: 1; }
+  .score .v small { font-size: 26px; }
+  .head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; }
+  .head .band { font-family: var(--hand); color: var(--pen); font-size: 22px; }
+  .head .parthead h2 { margin: 0 0 4px; }
+  .note.foot { margin: 0 4px 40px; }
+  .parts { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .head .first { margin-top: 10px; max-width: 60ch; }
+  .sheet h3 { font-size: 16px; margin: 0 0 10px; font-weight: 600; }
+  ol.fixes { margin: 0; padding-left: 22px; } ol.fixes li { margin-bottom: 8px; max-width: 75ch; }
+  ol.fixes a { color: var(--blue); }
+  ul.good { margin: 10px 0 0; padding-left: 20px; color: var(--muted); } ul.good li::marker { content: "✓  "; color: var(--tick); }
+  .nextband { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule-soft); }
+  .nextband ul { margin: 6px 0 0; padding-left: 20px; }
+
+  article.qa { border-top: 1px solid var(--rule); padding: 22px 0 18px; display: grid; grid-template-columns: 64px 1fr; gap: 0 18px; }
+  article.qa:first-of-type { border-top: 0; }
+  .margin { font-family: var(--hand); color: var(--pen); font-size: 26px; line-height: 1.1; text-align: center; padding-top: 2px; }
+  .margin.ok { color: var(--tick); }
+  .margin small { display: block; font-size: 13px; color: var(--muted); font-family: var(--ui); margin-top: 4px; }
+  .qtext { font-family: var(--es); font-style: italic; font-size: 18px; margin: 0 0 4px; }
+  .qmeta { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .said { font-family: var(--es); font-size: 20px; line-height: 1.7; margin: 0 0 8px; }
+  .said.hasfix { line-height: 2.4; }
+  .margin .qn { font-family: var(--ui); font-size: 18px; color: var(--ink, #1b2230); }
+  .note1 { margin: 6px 0; font-size: 15px; }
+  details.exam-checks { margin: 6px 0; font-size: 14px; }
+  details.exam-checks > summary { cursor: pointer; color: var(--muted, #5b6472); }
+  .qa .rec { font-size: 13px; color: var(--muted, #5b6472); margin: 8px 0 0; }
+  details.top { margin: 10px 0; }
+  details.top > summary { cursor: pointer; color: var(--blue); font-size: 14px; }
+  .delta { font-size: 14px; margin-top: 4px; }
+  .delta.up { color: var(--tick); } .delta.down { color: var(--pen); }
+  .mode[disabled] { opacity: .45; cursor: not-allowed; }
+  .said ruby { ruby-position: over; }
+  .said s { text-decoration: line-through; text-decoration-color: var(--pen); text-decoration-thickness: 2px; }
+  .said rt { font-family: var(--hand); color: var(--pen); font-size: 17px; font-style: normal; letter-spacing: 0; }
+  .said .squig { text-decoration: underline wavy var(--pen); text-underline-offset: 5px; }
+  .said .eng { text-decoration: underline wavy var(--amber); text-underline-offset: 5px; }
+  .said sup { font-family: var(--ui); font-size: 11px; color: var(--pen); margin-left: 1px; }
+  .noans { font-family: var(--ui); font-style: italic; color: var(--muted); font-size: 16px; }
+  ol.why { margin: 4px 0 10px; padding-left: 20px; font-size: 15px; } ol.why li { margin-bottom: 4px; max-width: 75ch; }
+  ul.notes { margin: 4px 0 10px; padding-left: 18px; font-size: 15px; } ul.notes li { margin-bottom: 4px; max-width: 75ch; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .tag { font-size: 13px; border-radius: 999px; padding: 2px 10px; background: var(--rule-soft); color: var(--muted); }
+  .tag.no { background: #FBE7E6; color: #8E1F1A; } .tag.yes { background: #E2F1E8; color: #1B5E39; }
+  .model { border-left: 3px solid var(--blue); background: #F5F8FD; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+  .model .lab { font-size: 13px; color: var(--blue); margin-bottom: 2px; }
+  .model p { margin: 0; font-family: var(--es); font-size: 17px; line-height: 1.55; }
+  .corr { font-size: 15px; margin: 6px 0; } .corr b { font-weight: 600; }
+  .qa audio { width: 100%; max-width: 420px; height: 36px; margin-top: 6px; }
+  .qa .tools { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 8px; font-size: 14px; }
+  .linkbtn { background: none; border: 0; padding: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; }
+  textarea.edit { width: 100%; min-height: 64px; border: 1.5px solid var(--rule); border-radius: 8px; padding: 10px; font: 17px/1.5 var(--es); margin: 8px 0; }
+  .retry { border: 1.5px dashed var(--blue); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 15px; }
+  details.more { margin-top: 16px; } details.more > summary { cursor: pointer; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 14px; }
+  .stats h4 { margin: 0 0 6px; font-size: 14px; } .stats ul { margin: 0; padding-left: 18px; font-size: 14px; } .stats li { margin-bottom: 3px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+
+  @media (max-width: 820px) {
+    .setup { grid-template-columns: 1fr; gap: 0; }
+    .topics { grid-template-columns: 1fr 1fr; }
+    .modes { grid-template-columns: 1fr; }
+    .head { grid-template-columns: 1fr; gap: 8px; }
+    .head .score { margin: 0 auto; }
+    .sheet { padding: 20px 16px; }
+    article.qa { grid-template-columns: 44px 1fr; gap: 0 10px; }
+    .ring { width: 180px; height: 180px; }
+    header.top { padding: 16px 16px 4px; } main { padding: 4px 16px 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ring::before { animation: none !important; transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Spanish oral practice <b>· IGCSE 0530</b></h1>
+  <button class="exitlink hidden" id="end-exam">End exam</button>
+</header>
+
+<main>
+  <!-- ======================= SETUP ======================= -->
+  <section id="view-setup" aria-labelledby="setup-h">
+    <div class="setup">
+      <div>
+        <div class="step">
+          <h2 id="setup-h">Topic</h2>
+          <div class="topics" id="topics" role="group" aria-label="Topic"></div>
+        </div>
+        <div class="step">
+          <h2>Part of the exam</h2>
+          <div class="modes" role="group" aria-label="Part of the exam">
+            <button class="mode" id="mode-topic" aria-pressed="false">
+              <strong>Topic conversation</strong>
+              <p>Five questions. Give longer answers with opinions, reasons, past and future. Marked out of 30.</p>
+            </button>
+            <button class="mode" id="mode-roleplay" aria-pressed="false">
+              <strong>Role play</strong>
+              <p>A situation card and five questions. Short, exact answers as yourself. 2 marks each, out of 10.</p>
+            </button>
+            <button class="mode wide" id="mode-mock" aria-pressed="false">
+              <strong>Full mock exam</strong>
+              <p>The whole Paper 3: a role play, then a conversation on this topic and one more. Fifteen questions, about 15 minutes, out of 40.</p>
+            </button>
+          </div>
+        </div>
+        <div class="checks" id="checks">
+          <button id="test-voice">Hear the examiner's voice</button>
+          <span id="voice-state" class="muted"></span>
+        </div>
+        <div class="warn hidden" id="voice-warn">No Spanish voice is installed, so the questions will sound wrong. On a Mac: System Settings → Accessibility → Spoken Content → System voice → Manage voices → add a Spanish (Spain) voice, then reload this page.</div>
+        <div class="startbar">
+          <button class="btn primary" id="start" disabled>Start the exam</button>
+          <span class="sum" id="pick-summary">Choose a topic and a part of the exam.</span>
+        </div>
+      </div>
+      <aside class="history" aria-labelledby="hist-h">
+        <h2 id="hist-h">Your past practices</h2>
+        <ol id="history"><li class="empty">Your marked practices will appear here.</li></ol>
+        <div id="patterns"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================= ROLE-PLAY CARD ======================= -->
+  <section id="view-card" class="hidden">
+    <div class="card">
+      <div class="cap">Your role-play card · read it, then start when you are ready</div>
+      <p class="ctx" id="card-ctx"></p>
+      <dl>
+        <dt>You</dt><dd>Tú mismo / tú misma</dd>
+        <dt>Examiner</dt><dd id="card-partner"></dd>
+        <dt>Task</dt><dd>Responde a todas las preguntas.</dd>
+      </dl>
+      <div class="row">
+        <button class="btn primary" id="card-go">Start the role play</button>
+        <button class="btn quiet" id="card-back">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EXAM STAGE ======================= -->
+  <section id="view-talk" class="hidden">
+    <div class="stage">
+      <div class="stage-top">
+        <span class="q" id="stage-q">Pregunta 1 de 5</span>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <span id="clock" aria-label="Time in the exam">0:00</span>
+      </div>
+      <div class="centre">
+        <div class="ring" id="ring"><div class="face" id="face">Hola</div></div>
+        <div class="status" id="status" role="status" aria-live="polite">Starting…</div>
+        <div class="sub" id="sub" aria-live="polite"></div>
+        <div class="peek hidden" id="peek"></div>
+      </div>
+      <div class="stage-actions">
+        <button class="btn quiet" id="repeat-q" disabled>Repite, por favor</button>
+        <button class="btn quiet" id="show-q" disabled>Show the question</button>
+        <button class="btn primary" id="done-answer" disabled>I've finished my answer <span class="kbd">Space</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-error" class="hidden"></section>
+
+  <!-- ======================= RESULTS ======================= -->
+  <section id="view-results" class="hidden"></section>
+</main>
+
+<script>
+// ===================================================================== state
+let BANK = null, theme = null, mode = null, voice = null;
+let session = null;            // the running exam
+let mic = null;                // {stream, ctx, analyser, buf} - opened once per exam
+let currentListen = null;      // {stop()} while an answer is being recorded
+let abortFlag = false, clockTimer = null, examStart = 0;
+
+const MAX_ANSWER_MS = 45000;
+const ONSET_WAIT_MS = 7000;
+const SILENCE_END_MS = 4000;   // a pause must last 4 s before the answer counts as finished
+const MIN_SPEECH_MS = 350;     // shorter noises (a click, a cough) are not speech
+const TRANSCRIBE_TIMEOUT_MS = 90000;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clean = t => (t || '').replace(/\s+/g, ' ').trim();
+const parts = t => clean(t).split(/\s*\[PAUSA\]\s*/i).map(clean).filter(Boolean);
+const hasPause = t => /\[PAUSA\]/i.test(t || '');
+const readable = t => clean(t).replace(/\s*\[PAUSA\]\s*/gi, ' … ');
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function show(view) {
+  ['view-setup', 'view-card', 'view-talk', 'view-error', 'view-results'].forEach(v => $(v).classList.toggle('hidden', v !== view));
+  $('end-exam').classList.toggle('hidden', view !== 'view-talk');
+  window.scrollTo(0, 0);
+}
+async function fetchJSON(url, opts = {}, timeoutMs = 30000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { ...opts, signal: ctl.signal });
+    let j = null;
+    try { j = await r.json(); } catch (e) { throw new Error(`the server answered ${r.status} without data`); }
+    if (!r.ok) throw new Error(j && j.error ? j.error : `the server answered ${r.status}`);
+    return j;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('the server took too long to answer');
+    throw e;
+  } finally { clearTimeout(t); }
+}
+
+// How the examiner names each theme ("Vamos a hablar de …"), as on the papers.
+const SPOKEN_THEME = {
+  'Comida y bebida': 'la comida y la bebida', 'Casa y lugar donde vives': 'tu casa y el lugar donde vives',
+  'Estudios y colegio': 'los estudios y el colegio', 'Medio ambiente y naturaleza': 'el medio ambiente y la naturaleza',
+  'Familia y amigos': 'la familia y los amigos', 'Fiestas y celebraciones': 'las fiestas y las celebraciones',
+  'Salud y deporte': 'la salud y el deporte', 'Idiomas y cultura': 'los idiomas y la cultura',
+  'Tiempo libre y ocio': 'el tiempo libre', 'Viajes y transporte': 'los viajes y el transporte', 'Tecnología': 'la tecnología',
+  'Ropa y compras': 'la ropa y las compras', 'Trabajo y futuro': 'el trabajo y el futuro', 'Personal e identidad': 'ti',
+};
+
+// ===================================================================== setup
+async function loadBank() {
+  try {
+    BANK = await fetchJSON('/api/bank');
+  } catch (e) {
+    $('pick-summary').textContent = 'Could not load the questions: ' + e.message + '. Check the server is running, then reload.';
+    return;
+  }
+  renderTopics();
+  renderSummary();
+  loadHistory();
+}
+const topicPool = t => BANK.topic.filter(q => q.theme === t);
+const cardPool = t => BANK.cards.filter(c => c.theme === t);
+
+function renderTopics() {
+  $('topics').innerHTML = BANK.themes.map(t =>
+    `<button class="topic" aria-pressed="${theme === t}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  document.querySelectorAll('#topics .topic').forEach(b => b.onclick = () => {
+    theme = b.dataset.t; renderTopics(); renderSummary();
+    if (!mode) $('mode-topic').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+function setMode(m) {
+  mode = m;
+  $('mode-topic').setAttribute('aria-pressed', m === 'topic');
+  $('mode-roleplay').setAttribute('aria-pressed', m === 'roleplay');
+  $('mode-mock').setAttribute('aria-pressed', m === 'mock');
+  renderSummary();
+}
+function renderSummary() {
+  const noCards = !!theme && cardPool(theme).length === 0;
+  $('mode-roleplay').disabled = noCards; $('mode-mock').disabled = noCards;
+  if (noCards && (mode === 'roleplay' || mode === 'mock')) { mode = null; setMode(null); return; }
+  let ok = false, msg = 'Choose a topic and a part of the exam.';
+  if (theme && mode === 'topic') {
+    ok = topicPool(theme).length >= 5;
+    msg = ok ? `${theme}: five questions, picked at random from the 2021–2026 papers.` : 'Not enough conversation questions on this topic yet.';
+  } else if (theme && mode === 'roleplay') {
+    ok = cardPool(theme).length > 0;
+    msg = ok ? `${theme}: a new role-play card in the style of the 2021–2026 papers.` : 'Role-play cards for this topic are still being prepared. Try another topic or a topic conversation.';
+  } else if (theme && mode === 'mock') {
+    ok = cardPool(theme).length > 0 && topicPool(theme).length >= 5;
+    msg = ok ? `${theme}: a role play, then a conversation on ${theme} and one more topic, marked out of 40.` : 'Not enough questions on this topic for a mock exam.';
+  } else if (theme) msg = `${theme}. Now choose a part of the exam.`;
+  $('pick-summary').textContent = msg;
+  $('start').disabled = !ok;
+}
+
+async function loadHistory() {
+  try {
+    const h = await fetchJSON('/api/history');
+    HISTORY = h;
+    if (!h.length) return;
+    $('history').innerHTML = h.slice(0, 12).map(e => {
+      const d = (e.time || '').slice(0, 16).replace(' ', ' at ');
+      const what = e.mode === 'roleplay' ? 'Role play' : e.mode === 'mock' ? 'Mock exam' : 'Conversation';
+      return `<li><button data-id="${esc(e.id)}"><span class="t">${esc(e.theme || what + ' practice')}</span>
+        <span class="s">${e.total == null ? '–' : Math.round(e.total)}/${e.max ?? '?'}</span><span class="d">${what} · ${esc(d)}</span></button></li>`;
+    }).join('');
+    document.querySelectorAll('#history button').forEach(b => b.onclick = () => openPast(b.dataset.id));
+    const pt = await fetchJSON('/api/patterns');
+    $('patterns').innerHTML = pt.patterns.length ? `<h2>Keeps coming up</h2><ul>${pt.patterns.map(x =>
+      `<li>${esc(x.label)} <span>· in ${x.practices} of your last ${pt.practices} practices</span></li>`).join('')}</ul>` : '';
+  } catch (e) { console.error('history', e); }
+}
+async function openPast(id) {
+  try {
+    const rec = await fetchJSON('/api/session/' + encodeURIComponent(id));
+    const p = rec.payload || {};
+    session = { id, mode: p.mode, theme: p.theme || '', theme2: p.theme2 || '', card: p.card ? { id: p.card, register: p.register } : null,
+      items: (p.items || []).map(it => ({ ...it, usedAlt: !!it.used_alternative, alt: it.used_alternative ? it.asked : '', twoPart: !!it.two_part,
+        audios: it.audios || [], wordsJoined: it.words || [], transcripts: [], pending: [] })), past: rec.time };
+    await scoreAndShow();          // marked again with the current marker, so old scores stay comparable
+  } catch (e) { $('pick-summary').textContent = 'Could not open that practice: ' + e.message; }
+}
+
+// ===================================================================== building a realistic set
+// Topic conversation, as on the papers: Q1–Q2 short present questions with no second part; Q3–Q5 the longer ones,
+// with one past and one future/conditional question. No two questions on the same thing (intent group or wording).
+function words(t) { return new Set(clean(t.split('[PAUSA]')[0]).toLowerCase().replace(/[¿?¡!.,]/g, '').split(' ').filter(w => w.length > 2)); }
+function similar(a, b) { const A = words(a), B = words(b); const n = [...A].filter(x => B.has(x)).length; return n / Math.max(1, new Set([...A, ...B]).size) >= 0.6; }
+
+const sourceOf = q => q.key.split('#')[0];
+function buildTopicSet(t) {
+  const pool = topicPool(t), chosen = [], groups = new Set();
+  // anchor on one real source topic so the questions build on each other (at most 3 of its 5, never a whole paper)
+  const sources = shuffle([...new Set(pool.map(sourceOf))].filter(src => pool.filter(q => sourceOf(q) === src).length >= 3));
+  const anchor = sources[0];
+  const fromAnchor = () => chosen.filter(q => sourceOf(q) === anchor).length;
+  const fits = q => !chosen.includes(q) && !groups.has(q.group) && !chosen.some(c => similar(c.text, q.text))
+    && !(sourceOf(q) === anchor && fromAnchor() >= 3);
+  const take = list => {
+    const ordered = shuffle(list).sort((a, b) => (sourceOf(b) === anchor) - (sourceOf(a) === anchor));
+    const q = (Math.random() < 0.7 ? ordered : shuffle(list)).find(fits);
+    if (q) { chosen.push(q); groups.add(q.group); }
+    return !!q;
+  };
+  const early = pool.filter(q => q.position <= 2 && !hasPause(q.text) && q.frame === 'present');
+  const short = pool.filter(q => !hasPause(q.text));
+  const late = pool.filter(q => q.position >= 3);
+  const fut = q => q.frame === 'future' || q.frame === 'conditional';
+  take(early.filter(q => q.kind === 'fact')) || take(early) || take(short) || take(pool);
+  take(early) || take(short) || take(pool);
+  const tail = [];
+  const add = ok => { if (ok) tail.push(chosen[chosen.length - 1]); };
+  add(take(late.filter(q => q.frame === 'past')) || take(pool.filter(q => q.frame === 'past')));
+  const futs = pool.filter(fut);
+  if (futs.length >= 3 || Math.random() < 0.5) add(take(late.filter(fut)) || take(futs));   // a tiny future pool would repeat every time
+  add(take(late.filter(q => q.kind === 'opinion')) || take(late) || take(pool));
+  while (chosen.length < 5 && take(pool)) tail.push(chosen[chosen.length - 1]);
+  return [...chosen.filter(q => !tail.includes(q)), ...shuffle(tail)].slice(0, 5);
+}
+
+// Role play: a whole card (one situation), avoiding cards used recently on this computer.
+function pickCard(t) {
+  const recent = JSON.parse(localStorage.getItem('recentCards') || '[]');
+  const cards = cardPool(t);
+  const fresh = cards.filter(c => !recent.includes(c.id));
+  const card = shuffle(fresh.length ? fresh : cards)[0];
+  localStorage.setItem('recentCards', JSON.stringify([card.id, ...recent].slice(0, 40)));
+  return card;
+}
+
+// ===================================================================== voice
+function pickVoice() {
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  voice = vs.find(v => /^es-ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+  if (vs.length) {
+    $('voice-warn').classList.toggle('hidden', !!voice);
+    $('voice-state').textContent = voice ? `Voice: ${voice.name}` : '';
+  }
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+else { $('voice-warn').textContent = 'This browser cannot speak the questions. Use Chrome or Safari.'; $('voice-warn').classList.remove('hidden'); }
+
+function speak(text) {
+  return new Promise(resolve => {
+    if (!window.speechSynthesis || abortFlag) { resolve(); return; }
+    const u = new SpeechSynthesisUtterance(clean(text));
+    u.lang = 'es-ES'; u.rate = 0.9;
+    if (voice) u.voice = voice;
+    let done = false, safety = null;
+    const finish = () => { if (!done) { done = true; clearTimeout(safety); resolve(); } };
+    u.onend = finish; u.onerror = finish;
+    safety = setTimeout(() => { speechSynthesis.cancel(); finish(); }, Math.min(30000, 2500 + text.length * 95));
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  });
+}
+
+// ===================================================================== stage UI
+function stage(state, face, status, sub) {
+  const set = (id, v) => { if (v !== undefined && $(id).textContent !== v) $(id).textContent = v; };
+  const cls = 'ring ' + (state || '');
+  if ($('ring').className !== cls) $('ring').className = cls;
+  set('face', face); set('status', status); set('sub', sub || '');
+}
+function renderDots(i, n) {
+  $('dots').innerHTML = Array.from({ length: n }, (_, k) => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('');
+  $('stage-q').textContent = i < n ? `Pregunta ${i + 1} de ${n}` : 'Fin';
+}
+function startClock() {
+  examStart = performance.now();
+  clearInterval(clockTimer);
+  clockTimer = setInterval(() => {
+    const s = Math.floor((performance.now() - examStart) / 1000);
+    $('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }, 500);
+}
+function setButtons(listening) {
+  $('done-answer').disabled = !listening;
+  $('repeat-q').disabled = !listening;
+  $('show-q').disabled = !session || !session.current;
+}
+
+// ===================================================================== microphone
+async function openMic() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 2048;
+  ctx.createMediaStreamSource(stream).connect(analyser);
+  const m = { stream, ctx, analyser, buf: new Float32Array(analyser.fftSize), dead: false };
+  stream.getAudioTracks().forEach(t => t.onended = () => { m.dead = true; console.error('microphone track ended'); });
+  return m;
+}
+function closeMic() {
+  if (!mic) return;
+  try { mic.stream.getTracks().forEach(t => t.stop()); mic.ctx.close(); } catch (e) { console.error(e); }
+  mic = null;
+}
+
+// Records one answer. Ends after SILENCE_END_MS of quiet that follows real speech, at MAX_ANSWER_MS, or when the
+// student presses "I've finished". Resolves {blob, heard, speechMs, repeat}.
+function listenForAnswer(onsetWaitMs = ONSET_WAIT_MS) {
+  const rms = () => { mic.analyser.getFloatTimeDomainData(mic.buf); let s = 0; for (const v of mic.buf) s += v * v; return Math.sqrt(s / mic.buf.length); };
+  let rec;
+  try {
+    const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+    rec = new MediaRecorder(mic.stream, mime ? { mimeType: mime } : undefined);
+  } catch (e) { return Promise.reject(new Error('the browser could not start recording (' + e.message + ')')); }
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.start(250);
+
+  return new Promise((resolve, reject) => {
+    let t0 = performance.now();
+    let speechStart = null, lastLoud = null, done = false, repeat = false;
+    const recent = [];
+    const finish = heard => {
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      currentListen = null;
+      setButtons(false);
+      $('ring').style.setProperty('--lvl', 0);
+      const speechMs = speechStart !== null && lastLoud !== null ? lastLoud - speechStart : 0;
+      rec.onstop = () => resolve({ blob: heard && chunks.length ? new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) : null, heard, speechMs, repeat });
+      if (rec.state !== 'inactive') rec.stop(); else rec.onstop();
+    };
+    currentListen = {
+      stop: () => finish(speechStart !== null || performance.now() - t0 > 1500),  // a quiet answer still counts if the student says so
+      repeat: () => { repeat = true; finish(false); },
+    };
+    setButtons(true);
+    // detection on a timer (requestAnimationFrame stops in hidden tabs)
+    const timer = setInterval(() => {
+      if (done) return;
+      if (abortFlag) return finish(speechStart !== null);
+      if (mic.dead) { done = true; clearInterval(timer); currentListen = null; try { rec.stop(); } catch (e) { console.error(e); }
+                      return reject(new Error('the microphone was disconnected')); }
+      const now = performance.now();
+      if (document.hidden) {                       // tab in the background: pause the clock on this answer
+        if (lastLoud !== null) lastLoud = now;
+        t0 = now - Math.min(now - t0, 1000);
+        stage('pause', undefined, 'Paused', 'Come back to this tab to carry on.');
+        return;
+      }
+      const level = rms();
+      recent.push({ t: now, lvl: level });
+      while (recent.length && now - recent[0].t > 1500) recent.shift();
+      const floor = Math.min(...recent.map(x => x.lvl));
+      const threshold = Math.min(0.06, Math.max(0.015, floor * 3 + 0.005));
+      $('ring').style.setProperty('--lvl', Math.min(1, level * 9).toFixed(3));
+      if (level > threshold) {
+        lastLoud = now;
+        if (speechStart === null) speechStart = now;
+      }
+      // a short burst followed by quiet (a cough, a click) is not the start of an answer
+      if (speechStart !== null && now - lastLoud > 700 && lastLoud - speechStart < MIN_SPEECH_MS) speechStart = null;
+      if (speechStart !== null && lastLoud - speechStart >= MIN_SPEECH_MS) {
+        const quiet = now - lastLoud;
+        if (quiet > 1500) stage('pause', undefined, 'Te escucho…', 'Take your time. Stay quiet a moment longer to finish.');
+        else if ($('ring').classList.contains('pause') || $('ring').classList.contains('listen')) stage('listen', undefined, 'Te escucho…', '');
+        if (quiet > SILENCE_END_MS) return finish(true);
+      }
+      if (speechStart !== null && now - speechStart > MAX_ANSWER_MS) return finish(true);
+      if (speechStart === null && now - t0 > onsetWaitMs) return finish(false);
+    }, 30);
+  });
+}
+
+// ===================================================================== exam
+async function beginExam() {
+  if (!theme || !mode) return;
+  abortFlag = false;
+  // microphone first, before leaving the setup screen
+  $('start').disabled = true;
+  $('pick-summary').textContent = 'Asking for the microphone…';
+  try {
+    mic = await openMic();
+  } catch (e) {
+    $('start').disabled = false;
+    return showMicError(e);
+  }
+  let card = null, questions, theme2 = null;
+  const rpQs = c => c.questions.map(q => ({ key: `${c.id}#${q.n}`, text: q.text, alternative: '', frame: q.frame, section: 'rp' }));
+  if (mode === 'roleplay') {
+    card = pickCard(theme);
+    questions = rpQs(card);
+  } else if (mode === 'mock') {
+    card = pickCard(theme);
+    theme2 = shuffle(BANK.themes.filter(t => t !== theme && topicPool(t).length >= 5))[0];
+    const t1 = buildTopicSet(theme).map((q, k) => ({ ...q, section: 'topic', intro: k ? '' : `Muy bien. Ahora vamos a hablar de ${SPOKEN_THEME[theme] || theme.toLowerCase()}.` }));
+    const t2 = buildTopicSet(theme2).map((q, k) => ({ ...q, section: 'topic', intro: k ? '' : `Gracias. Y ahora vamos a hablar de ${SPOKEN_THEME[theme2] || theme2.toLowerCase()}.` }));
+    questions = [...rpQs(card), ...t1, ...t2];
+  } else {
+    questions = buildTopicSet(theme);
+  }
+  let nRP = 0, nTC = 0;
+  session = {
+    id: null, mode, theme, theme2, card, current: null, peeks: 0,
+    items: questions.map((q, i) => ({
+      n: mode === 'mock' ? (q.section === 'rp' ? ++nRP : ++nTC) : i + 1, section: q.section || (mode === 'roleplay' ? 'rp' : 'topic'),
+      intro: q.intro || '', key: q.key, question: clean(q.text), alt: clean(q.alternative || ''), twoPart: hasPause(q.text),
+      transcripts: [], words: [], audios: [], pending: [], usedAlt: false, extension: false, repeats: 0, peeked: false,
+    })),
+  };
+  try {
+    session.id = (await fetchJSON('/api/session/new', { method: 'POST' })).session_id;
+  } catch (e) {
+    closeMic(); renderSummary();
+    return showError('Could not start the exam', 'The app server did not respond (' + e.message + '). Check it is running, then try again.', [['Back to the start', backToSetup]]);
+  }
+  renderSummary();
+  $('card-go').disabled = false;
+  if (mode === 'roleplay' || mode === 'mock') {
+    $('card-ctx').textContent = card.context;
+    $('card-partner').textContent = card.partner || 'Tu amigo / tu amiga';
+    show('view-card');
+    $('card-go').focus();
+  } else {
+    runExam();
+  }
+}
+$('card-go').onclick = () => runExam();
+$('card-back').onclick = () => { closeMic(); backToSetup(); };
+
+async function runExam() {
+  if (!session || session.running) return;
+  session.running = true;
+  $('card-go').disabled = true;
+  show('view-talk');
+  const s = session;
+  $('peek').dataset.on = '0'; $('peek').classList.add('hidden'); $('show-q').textContent = 'Show the question';
+  renderDots(0, s.items.length);
+  startClock();
+  try {
+    stage('speak', 'Hola', 'The examiner is speaking');
+    const intro = s.mode === 'mock'
+      ? `Hola. Vamos a empezar el examen. Primero, el juego de rol. ${s.card.context}`
+      : s.mode === 'roleplay'
+      ? `Hola. Vamos a empezar el juego de rol. ${s.card.context}`
+      : `Hola. Vamos a empezar. Primero vamos a hablar de ${SPOKEN_THEME[s.theme] || s.theme.toLowerCase()}.`;
+    await speak(intro);
+    for (let i = 0; i < s.items.length && !abortFlag; i++) {
+      renderDots(i, s.items.length);
+      if (s.items[i].intro) { stage('speak', 'Examinador', 'The examiner is speaking'); await speak(s.items[i].intro); }
+      await askItem(s.items[i], i);
+    }
+    if (!abortFlag) {
+      stage('speak', 'Gracias', 'The examiner is speaking');
+      await speak('Muy bien. Muchas gracias. Hemos terminado.');
+    }
+  } catch (e) {
+    console.error(e);
+    abortFlag = true;
+    if (/microphone|recording|Permission|NotAllowed|NotFound/i.test(String(e && (e.name + e.message)))) {
+      await finishExam(`The microphone stopped (${e.message}). Your answers so far are marked below.`);
+      return;
+    }
+  }
+  await finishExam();
+}
+
+const ROLE_LINKS = ['Vale.', 'De acuerdo.', 'Muy bien.', 'Ah, vale.', 'Perfecto.'];
+const TOPIC_LINKS = ['Muy bien.', 'Vale.', 'De acuerdo.', 'Gracias.', 'Bien.'];
+const EXTENSIONS = ['¿Qué más me puedes decir?', 'Háblame un poco más sobre eso.', '¿Puedes darme más detalles?', '¿Y por qué?'];
+
+async function askItem(item, i) {
+  const s = session;
+  s.current = item;
+  $('peek').classList.add('hidden');
+  let ps = parts(item.question);
+  const isTopic = item.section === 'topic';
+  const prevAnswered = i > 0 && s.items[i - 1].transcripts.length > 0;
+  const link = i > 0 && prevAnswered && !item.intro ? shuffle(isTopic ? TOPIC_LINKS : ROLE_LINKS)[0] + ' ' : '';
+  let anyHeard = false;
+  for (let p = 0; p < ps.length && !abortFlag; p++) {
+    let heard = await askPart(item, (p === 0 ? link : '') + ps[p], p);
+    if (!heard && !abortFlag) {                      // exam rule: repeat once
+      item.repeats++;
+      heard = await askPart(item, ps[p], p, true);
+    }
+    if (!heard && !abortFlag && p === 0 && isTopic && item.alt) {   // then the alternative question
+      item.usedAlt = true;
+      ps = parts(item.alt);
+      stage('speak', '', 'The examiner is speaking', 'Alternative question');
+      heard = await askPart(item, ps[0], 0, true);
+    }
+    anyHeard = anyHeard || heard;
+    if (!heard) break;                               // no answer to this part: move on to the next question
+  }
+  // exam rule (topic conversation): a very short answer may get one prompt for more
+  const posInPart = s.items.slice(0, i).filter(x => x.section === item.section).length;
+  if (anyHeard && !abortFlag && isTopic && posInPart % 5 >= 2 && item.speechMs < 2500) {
+    item.extension = true;
+    await askPart(item, shuffle(EXTENSIONS)[0], 9, true);
+  }
+  s.current = null;
+}
+
+// Speaks one question part and records the answer. Returns true if an answer was heard.
+async function askPart(item, text, partNo, isRepeat) {
+  stage('speak', 'Examinador', 'The examiner is speaking', isRepeat && partNo !== 9 ? 'Repeating the question' : '');
+  if ($('peek').dataset.on === '1') { $('peek').textContent = readable(text); $('peek').classList.remove('hidden'); item.peeked = true; }
+  $('peek').dataset.text = readable(text);
+  await speak(text);
+  if (abortFlag) return false;
+  for (;;) {
+    stage('listen', 'Tú', 'Te escucho…', 'Answer in Spanish. A 4-second pause ends your answer.');
+    const res = await listenForAnswer();
+    if (res.repeat) {                              // "Repite, por favor"
+      item.repeats++;
+      stage('speak', '', 'The examiner is speaking', 'Repeating the question');
+      await speak(text);
+      continue;
+    }
+    if (!res.heard || !res.blob) return false;
+    item.speechMs = (item.speechMs || 0) + res.speechMs;
+    queueTranscription(item, res.blob);
+    return true;
+  }
+}
+
+function queueTranscription(item, blob, attemptBase = 0) {
+  const slot = item.transcripts.length;
+  item.transcripts.push(''); item.words.push([]); item.audios.push(null);
+  const fd = new FormData();
+  fd.append('audio', blob, `q${item.n}.webm`);
+  fd.append('session_id', session.id);
+  fd.append('q', String(item.n));
+  fd.append('attempt', String(attemptBase + slot));
+  const p = fetchJSON('/api/transcribe', { method: 'POST', body: fd }, TRANSCRIBE_TIMEOUT_MS).then(j => {
+    item.transcripts[slot] = j.transcript || '';
+    item.words[slot] = j.words || [];
+    item.audios[slot] = j.audio;
+  }).catch(e => { console.error('transcribe', e); item.failed = true; });
+  item.pending.push(p);
+}
+
+async function finishExam(note) {
+  clearInterval(clockTimer);
+  closeMic();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  setButtons(false);
+  const all = session.items.flatMap(it => it.pending);
+  let doneN = 0;
+  const progress = () => stage('think', '', 'Marking your answers…', all.length
+    ? `Transcribing recording ${Math.min(doneN + 1, all.length)} of ${all.length}.` : 'Checking your answers.');
+  progress();
+  all.forEach(p => p.finally(() => { doneN++; progress(); }));
+  await Promise.race([Promise.allSettled(all), sleep(TRANSCRIBE_TIMEOUT_MS + 5000)]);
+  stage('think', '', 'Marking your answers…', 'Checking grammar, time frames and content.');
+  session.note = note || (session.items.some(it => it.failed) ? 'Some recordings could not be transcribed; those answers count as empty.' : '');
+  await scoreAndShow();
+}
+
+function scoreItems() {
+  return session.items.map(it => ({
+    n: it.n, section: it.section, key: it.key, question: it.question, asked: it.usedAlt ? it.alt : it.question, two_part: it.twoPart,
+    used_alternative: it.usedAlt, extension: it.extension, repeats: it.repeats, peeked: it.peeked,
+    transcript: clean((it.transcript !== undefined ? [it.transcript] : it.transcripts).filter(Boolean).join(' ')),
+    words: it.wordsJoined || joinWords(it.words), audios: (it.audios || []).filter(Boolean),
+  }));
+}
+async function scoreAndShow() {
+  const items = scoreItems();
+  try {
+    const r = await fetchJSON('/api/score', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: session.mode, theme: session.theme, theme2: session.theme2, session_id: session.id, card: session.card ? session.card.id : null,
+                             register: session.card ? session.card.register : null, items }) }, 120000);
+    items.forEach((it, i) => { session.items[i].transcript = it.transcript; session.items[i].wordsJoined = it.words; });
+    renderResults(r);
+    loadHistory();
+  } catch (e) {
+    const down = /fetch|network|Failed|timed out/i.test(e.message);
+    showError('Marking failed', down
+      ? 'The app server did not answer. Your recordings are kept: check that “.venv/bin/python app.py” is still running in Terminal, then press Try marking again.'
+      : `Your recordings are kept. The server said: ${e.message}.`, [['Try marking again', scoreAndShow], ['Back to the start', backToSetup]]);
+  }
+}
+
+// Attempts are recorded separately; lay them end to end so pause measurements stay inside each attempt.
+function joinWords(lists) {
+  const out = []; let offset = 0;
+  for (const ws of lists || []) {
+    if (!ws || !ws.length) continue;
+    const base = ws[0].start;
+    for (const w of ws) out.push({ ...w, start: w.start - base + offset, end: w.end - base + offset });
+    offset = out[out.length - 1].end + 0.3;
+  }
+  return out;
+}
+
+function showMicError(e) {
+  const blocked = /NotAllowed|Permission|denied/i.test(e.name + e.message);
+  showError(blocked ? 'The microphone is blocked' : 'No microphone found',
+    blocked ? 'Click the icon at the left of the address bar, set Microphone to Allow, then try again.'
+            : 'Connect a microphone (or check System Settings → Sound → Input), then try again.',
+    [['Try again', () => { show('view-setup'); beginExam(); }], ['Back to the start', backToSetup]]);
+}
+function showError(title, text, actions) {
+  clearInterval(clockTimer);
+  $('view-error').innerHTML = `<div class="errorpanel" role="alert"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row">${
+    actions.map((a, i) => `<button class="btn ${i ? 'quiet' : 'primary'}" data-i="${i}">${esc(a[0])}</button>`).join('')}</div></div>`;
+  $('view-error').querySelectorAll('button').forEach(b => b.onclick = actions[+b.dataset.i][1]);
+  show('view-error');
+  $('view-error').querySelector('button').focus();
+}
+function backToSetup() { closeMic(); abortFlag = true; show('view-setup'); renderSummary(); }
+
+// ===================================================================== results
+const FRAME_NAME = { 'future-soft': 'future (the present is fine)', past: 'past', imperfect: 'imperfect (used to…)', future: 'future', hypothetical: 'conditional', present: 'present', intent: 'intention' };
+
+// The answer as a marked script: wrong words struck through in red pen with the fix written above them.
+function marked(text, issues) {
+  if (!text) return '<span class="noans">No answer was heard.</span>';
+  const list = (issues || []).slice().sort((a, b) => a.start - b.start);
+  let out = '', pos = 0, k = 0;
+  for (const it of list) {
+    if (it.start < pos) continue;
+    k++;
+    out += esc(text.slice(pos, it.start));
+    const wrong = esc(text.slice(it.start, it.end));
+    if (it.kind === 'english') out += `<span class="eng" title="${esc(it.message)}">${wrong}</span><sup>${k}</sup>`;
+    else if (it.suggestion) out += `<ruby><s title="${esc(it.message)}">${wrong}</s><rt>${esc(it.suggestion)}</rt></ruby><sup>${k}</sup>`;
+    else out += `<span class="squig" title="${esc(it.message)}">${wrong}</span><sup>${k}</sup>`;
+    pos = it.end;
+  }
+  return out + esc(text.slice(pos));
+}
+function issueNotes(issues) {
+  const list = (issues || []).slice().sort((a, b) => a.start - b.start);
+  return list.length ? `<ol class="why">${list.map(i => `<li>${esc(i.message)}</li>`).join('')}</ol>` : '';
+}
+function scoreBadge(value, max) {
+  return `<div class="score" aria-label="Score ${value} out of ${max}">
+    <svg viewBox="0 0 150 112" aria-hidden="true"><path d="M20 58 C18 22, 128 10, 136 52 C142 92, 40 104, 18 70 C10 52, 40 26, 92 24" fill="none" stroke="#C4302B" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div class="v">${value}<small>/${max}</small></div></div>`;
+}
+const BANDS = [[13, 'Very good'], [10, 'Good'], [7, 'Satisfactory'], [4, 'Weak'], [1, 'Poor']];
+function toNext(mark) {
+  const up = BANDS.slice().reverse().find(([lo]) => lo > mark);
+  return up ? `${up[0] - mark} more to ${up[1].toLowerCase()}` : 'top band';
+}
+function rpBand(total, max) {
+  const p = total / max;
+  return p >= .9 ? 'Excellent' : p >= .7 ? 'Good' : p >= .5 ? 'Satisfactory' : p >= .3 ? 'Weak' : 'Poor';
+}
+
+let HISTORY = [];
+function deltaLine(r) {
+  const prev = HISTORY.find(h => h.id !== session.id && h.mode === r.mode && h.total != null);
+  if (!prev) return '';
+  const d = Math.round(r.total) - Math.round(prev.total);
+  const name = { roleplay: 'role play', mock: 'mock exam', topic: 'conversation' }[r.mode] || 'practice';
+  return `<div class="delta ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' + d : d === 0 ? 'Same as' : d} ${d === 0 ? 'your' : 'since your'} last ${name} (${Math.round(prev.total)}/${prev.max})</div>`;
+}
+function partHead(r, isRP, title) {
+  if (isRP) return `<h2>${esc(title)}</h2><div class="band">${rpBand(r.total, r.max)} · ${r.total}/${r.max}</div>
+      <div class="parts">${r.responses.filter(x => x.mark === 2).length} of ${r.responses.length} answers earned both marks</div>`;
+  const c = r.communication, q = r.quality_of_language;
+  return `<h2>${esc(title)}</h2>
+      <div class="band">Communication ${esc(c.band.split(' (')[0].toLowerCase())}, language ${esc(q.band.split(' (')[0].toLowerCase())}</div>
+      <div class="parts">Communication ${c.mark}/15 (${toNext(c.mark)}) · Quality of language ${q.mark}/15 (${toNext(q.mark)})</div>`;
+}
+
+// One marked part (a role play or a topic conversation): what to fix, then the marked script, then how it was marked.
+function partSheets(r, isRP, offset, pfx, heading) {
+  const items = session.items;
+  const fixes = (r.fixes || []).slice();
+  if (!fixes.length) (r.responses || []).forEach(x => {         // never say "nothing to fix" while a question shows a problem
+    if (isRP ? x.mark < 2 : (!x.frame_ok || !x.question_word_ok || !x.reasons_found || (x.issues || []).length))
+      fixes.push(`Q${x.n}: ${(isRP ? x.why : x.notes || [])[0] || 'see the comments below.'}`);
+  });
+  const nextb = (r.next_band || []).map(t => 'Next band: ' + t);
+  const good = (r.strengths || []).length ? `<h3 style="margin-top:16px">What went well</h3><ul class="good">${r.strengths.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+  const linkify = t => esc(t).replace(/\bQ(\d+)\b/g, (m, n) => `<a href="#${pfx}q${n}">Q${n}</a>`);
+  const all = [...fixes, ...nextb];
+  return `
+    ${heading ? `<div class="sheet parthead">${heading}</div>` : ''}
+    <div class="sheet">
+      <h3>Fix these first</h3>
+      ${all.length ? `<ol class="fixes">${all.map(f => `<li>${linkify(f)}</li>`).join('')}</ol>` : '<p>Nothing to fix here: every check passed.</p>'}
+      ${good}
+    </div>
+    <div class="sheet script">
+      ${(r.responses || []).map((x, i) => qaBlock(items[offset + i] || {}, x, offset + i, isRP, pfx)).join('')}
+    </div>
+    <div class="sheet">
+      <details class="more"><summary>How the marks were worked out</summary>${detailsBlock(r, isRP)}</details>
+    </div>`;
+}
+
+function renderResults(r) {
+  const mock = r.mode === 'mock', isRP = r.mode === 'roleplay';
+  let head, body;
+  if (mock) {
+    head = `${scoreBadge(r.total, 40)}<div><h2>Mock exam · ${esc(session.theme)} + ${esc(session.theme2 || '')}</h2>
+      <div class="band">Role play ${r.roleplay.total}/10 · Topic conversation ${r.topic.total}/30</div>
+      <div class="parts">The real Paper 3 is marked out of 40 in the same way.</div>${deltaLine(r)}</div>`;
+    const nRP = r.roleplay.responses.length;
+    body = partSheets(r.roleplay, true, 0, 'rp-', partHead(r.roleplay, true, 'Role play')) +
+           partSheets(r.topic, false, nRP, 'tc-', partHead(r.topic, false, `Topic conversation · ${session.theme} and ${session.theme2 || ''}`));
+  } else {
+    const title = isRP ? `Role play · ${session.theme}` : `Topic conversation · ${session.theme}`;
+    head = `${scoreBadge(r.total, isRP ? r.max : 30)}<div>${partHead(r, isRP, title)}${deltaLine(r)}</div>`;
+    body = partSheets(r, isRP, 0, '', '');
+  }
+  $('view-results').innerHTML = `
+    <div class="sheet">
+      <div class="head">${head}<div class="row"><button class="btn primary" id="again">New exam</button></div></div>
+      ${session.note ? `<div class="warn">${esc(session.note)}</div>` : ''}
+      ${session.past ? `<p class="note">Practice from ${esc(session.past)}, marked again with the current marker.</p>` : ''}
+      ${r.saved === false && !session.past ? '<p class="note">Fewer than two answers were heard, so this practice is not saved to your history.</p>' : ''}
+    </div>
+    ${body}
+    <p class="note foot">${esc(r.estimate_label || (r.roleplay || {}).estimate_label || '')} The transcript comes from speech recognition, which sometimes corrects learners' grammar; if it misheard you, use “Something misheard?” under that answer.</p>`;
+  show('view-results');
+  const items = session.items;
+  $('again').onclick = () => { show('view-setup'); renderSummary(); };
+  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+    const box = $('edit' + b.dataset.edit); box.classList.toggle('hidden'); box.querySelector('textarea').focus();
+  });
+  document.querySelectorAll('[data-recalc]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.recalc;
+    items[i].transcript = clean($('edit' + i).querySelector('textarea').value);
+    items[i].wordsJoined = [];   // edited text has no timing
+    b.disabled = true; b.textContent = 'Recalculating…';
+    await scoreAndShow();
+  });
+  document.querySelectorAll('[data-retry]').forEach(b => b.onclick = () => retryQuestion(+b.dataset.retry));
+  document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { abortFlag = false; speak(b.dataset.say); });
+}
+
+function qaBlock(it, x, i, isRP, pfx = '') {
+  const fail = isRP ? x.mark < 2 : (!x.frame_ok || !x.question_word_ok || !x.reasons_found || x.off_topic || x.repeated);
+  const margin = isRP
+    ? `<div class="margin ${x.mark === 2 ? 'ok' : ''}">${x.mark === 2 ? '✓✓' : x.mark === 1 ? '✓' : '✗'}<small>${x.mark}/2</small></div>`
+    : `<div class="margin ${fail ? '' : 'ok'}"><span class="qn">Q${x.n}</span><small>${x.repeated ? 'same answer as Q' + (x.repeated_of || '?') : x.off_topic ? 'off topic' : x.word_count + ' words'}</small></div>`;
+  const asked = x.asked && x.asked !== x.question ? x.asked : x.question;
+  const meta = [`Asked in the ${((x.frames || {}).asked || []).map(f => FRAME_NAME[f] || f).join(' + ') || 'present'}`];
+  if (x.used_alternative) meta.push('the alternative question was used');
+  if (it.repeats) meta.push(`repeated ${it.repeats}×`);
+  if (it.peeked) meta.push('you read the question');
+  const tags = isRP
+    ? Object.entries(x.checks || {}).map(([k, v]) => `<span class="tag ${v ? 'yes' : 'no'}">${v ? '✓' : '✗'} ${esc(k)}</span>`).join('')
+    : [['answers the question', !x.repeated && !x.off_topic], ['right time frame', x.frame_ok], ['question word answered', x.question_word_ok], ['reason or opinion', !!x.reasons_found]]
+        .map(([k, v]) => `<span class="tag ${v ? 'yes' : 'no'}">${v ? '✓' : '✗'} ${k}</span>`).join('');
+  const comments = isRP ? (x.why || []) : (x.notes || []);
+  const corrected = x.corrected && !x.corrected_partial ? `<p class="corr"><b>Corrected:</b> <span class="es">${esc(x.corrected)}</span></p>` : '';
+  const model = x.model_answer ? `<details class="top"><summary>${isRP ? 'See a full-mark answer' : 'See a top-band answer'}</summary>
+      <div class="model"><p>${esc(x.model_answer)}</p><button class="linkbtn" data-say="${esc(x.model_answer)}">Hear it</button></div></details>` : '';
+  const auds = (it.audios || []).filter(Boolean);
+  const audio = auds.length ? `<p class="rec">Your recording${auds.length > 1 ? 's' : ''}</p>` + auds.map((a, k) =>
+    `<audio controls preload="none" src="${esc(a)}" aria-label="Your answer to question ${x.n}${auds.length > 1 ? ', part ' + (k + 1) : ''}"></audio>`).join('') : '';
+  it.anchor = `${pfx}q${x.n}`;
+  return `<article class="qa" id="${pfx}q${x.n}">
+    ${margin}
+    <div>
+      <p class="qtext">${esc(readable(asked))}</p>
+      <div class="qmeta">${esc(meta.join(' · '))}</div>
+      <p class="said ${(x.issues || []).some(i => i.suggestion && i.kind !== 'english') ? 'hasfix' : ''}">${marked(x.transcript, x.issues)}</p>
+      ${issueNotes(x.issues)}
+      ${comments.length ? `<p class="note1">${esc(comments[0])}</p>` : ''}
+      <details class="exam-checks"><summary>Examiner checks${fail ? ' (some missed)' : ''}</summary><div class="tags">${tags}</div>
+      ${comments.length > 1 ? `<ul class="notes">${comments.slice(1).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</details>
+      ${corrected}${model}${audio}
+      <div class="tools">
+        ${session.past ? '' : `<button class="linkbtn" data-retry="${i}">Try this question again</button>`}
+        <button class="linkbtn" data-edit="${i}">Something misheard?</button>
+      </div>
+      <div class="hidden" id="edit${i}">
+        <textarea class="edit" aria-label="Transcript of answer ${x.n}">${esc(x.transcript)}</textarea>
+        <button class="btn quiet" data-recalc="${i}">Recalculate with this text</button>
+      </div>
+      <div id="retry${i}"></div>
+    </div></article>`;
+}
+
+function detailsBlock(r, isRP) {
+  const li = (k, v) => `<li>${esc(k)}: <b>${esc(v)}</b></li>`;
+  const fl = r.fluency;
+  const flu = fl ? `<div><h4>Fluency, from your recording</h4><ul>${li('Speed', fl.wpm + ' words a minute')}${li('Pauses of 1 s or more', fl.long_pauses)}${li('Fillers (eh, em)', fl.fillers)}
+    ${(fl.low_confidence_words || []).length ? li('Words the recogniser was unsure of', fl.low_confidence_words.join(', ')) : ''}</ul></div>` : '';
+  if (isRP) return `<div class="stats"><div><h4>Role play</h4><ul><li>2 marks: the information asked for, in the right time frame, as yourself. Small slips (an adjective ending) are allowed.</li><li>1 mark: partly answered, wrong time frame, or errors that blur the meaning.</li><li>0: no answer, or an answer that ignores the question.</li></ul></div>${flu}</div>`;
+  const c = r.communication.details, q = r.quality_of_language.details;
+  return `<div class="stats">
+    <div><h4>Communication ${r.communication.mark}/15</h4><ul>${li('Average answer', c.average_words + ' words')}${li('Reasons and opinions', c.reasons_and_opinions)}
+      ${li('Right time frame', c.right_time_frame)}${li('Question word answered', c.question_word_answered)}${li('Alternative questions', c.alternatives_used)}
+      ${c.cap ? `<li>${esc(c.cap)}</li>` : ''}</ul></div>
+    <div><h4>Quality of language ${r.quality_of_language.mark}/15</h4><ul>${li('Errors', `${q.errors_flagged} (${q.errors_per_100_words} per 100 words)`)}
+      ${li('Different content words', q.distinct_content_words)}${li('Structures', q.structures_used.join(', ') || 'none detected')}
+      ${li('Complex structures', (q.complex_structures || []).join(', ') || 'none')}${q.cap ? `<li>${esc(q.cap)}</li>` : ''}</ul></div>
+    ${flu}</div>`;
+}
+
+// Re-record one question from the results, then re-mark the whole exam.
+async function retryQuestion(i) {
+  const item = session.items[i];
+  const box = $('retry' + i);
+  if (session.retrying) return;
+  session.retrying = true;
+  document.querySelectorAll('[data-retry]').forEach(b => b.disabled = true);
+  box.innerHTML = `<div class="retry"><span role="status">Getting the microphone…</span>
+    <button class="btn quiet hidden" type="button">I've finished my answer</button></div>`;
+  const say = t => { box.querySelector('[role=status]').textContent = t; };
+  const fin = box.querySelector('button');
+  fin.onclick = () => currentListen && currentListen.stop();
+  try {
+    mic = await openMic();
+    abortFlag = false;
+    say('Listen to the question…');
+    await speak(parts(item.usedAlt ? item.alt : item.question).join('. '));
+    say('Te escucho… answer now. A 4-second pause ends your answer.');
+    fin.classList.remove('hidden');
+    const res = await listenForAnswer(10000);
+    fin.classList.add('hidden');
+    closeMic();
+    if (!res.heard || !res.blob) { say('No answer was heard. Try again when you are ready.'); return; }
+    say('Transcribing and marking…');
+    const saved = { transcripts: item.transcripts, words: item.words, audios: item.audios, pending: item.pending };
+    item.transcripts = []; item.words = []; item.audios = []; item.pending = []; delete item.transcript; delete item.wordsJoined;
+    item.retries = (item.retries || 0) + 1;
+    item.repeats = 0; item.peeked = false; item.extension = false; item.usedAlt = false; item.speechMs = res.speechMs;
+    queueTranscription(item, res.blob, item.retries * 10);
+    await Promise.allSettled(item.pending);
+    if (!item.transcripts.some(Boolean)) { Object.assign(item, saved); say('That recording could not be transcribed. Try again.'); return; }
+    await scoreAndShow();
+    if (item.anchor && $(item.anchor)) $(item.anchor).scrollIntoView({ block: 'start' });
+  } catch (e) {
+    closeMic();
+    say('Could not record: ' + e.message);
+  } finally {
+    session.retrying = false;
+    document.querySelectorAll('[data-retry]').forEach(b => b.disabled = false);
+  }
+}
+
+// ===================================================================== wiring
+$('mode-topic').onclick = () => setMode('topic');
+$('mode-roleplay').onclick = () => setMode('roleplay');
+$('mode-mock').onclick = () => setMode('mock');
+$('start').onclick = beginExam;
+$('test-voice').onclick = () => { abortFlag = false; speak('Hola. ¿Qué haces normalmente los fines de semana?'); };
+$('done-answer').onclick = () => currentListen && currentListen.stop();
+$('repeat-q').onclick = () => currentListen && currentListen.repeat();
+$('show-q').onclick = () => {
+  const on = $('peek').dataset.on !== '1';
+  $('peek').dataset.on = on ? '1' : '0';
+  $('peek').textContent = $('peek').dataset.text || '';
+  $('peek').classList.toggle('hidden', !on);
+  $('show-q').textContent = on ? 'Hide the question' : 'Show the question';
+  if (on && session && session.current) session.current.peeked = true;
+};
+let endArmed = false;
+$('end-exam').onclick = () => {
+  if (!endArmed) {              // two clicks, so it cannot happen by accident (no browser dialog)
+    endArmed = true; $('end-exam').textContent = 'Click again to end and mark';
+    setTimeout(() => { endArmed = false; $('end-exam').textContent = 'End exam'; }, 3000);
+    return;
+  }
+  endArmed = false; $('end-exam').textContent = 'End exam';
+  abortFlag = true;
+  if (currentListen) currentListen.stop();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+};
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !$('view-talk').classList.contains('hidden') && !['TEXTAREA', 'BUTTON', 'INPUT'].includes(e.target.tagName)) {
+    e.preventDefault();
+    if (currentListen) currentListen.stop();
+  }
+});
+loadBank();
+</script>
+</body>
+</html>

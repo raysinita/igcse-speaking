@@ -1,0 +1,20 @@
+# local environment and caches
+.venv/
+__pycache__/
+.DS_Store
+.env
+
+# copyrighted papers, examiner reports and the source extracts (PapaCambridge: licensed for its own site only)
+raw/
+txt/
+data/examiner_speaking_sections.txt
+
+# your recordings, marked practices and history
+data/recordings/
+data/sessions/
+data/sessions_test_archive/
+data/*.log
+data/generate.log
+
+# derived from copyrighted papers and examiner reports: kept on the author's Mac only
+data/
